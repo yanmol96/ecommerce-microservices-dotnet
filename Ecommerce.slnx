@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/InventoryService/">
+    <Project Path="InventoryService/InventoryService.API/InventoryService.API.csproj" />
+    <Project Path="InventoryService/InventoryService.Application/InventoryService.Application.csproj" />
+    <Project Path="InventoryService/InventoryService.Domain/InventoryService.Domain.csproj" />
+    <Project Path="InventoryService/InventoryService.Infrastructure/InventoryService.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/OrderService/">
+    <Project Path="OrderService/OrderService.API/OrderService.API.csproj" />
+    <Project Path="OrderService/OrderService.Application/OrderService.Application.csproj" />
+    <Project Path="OrderService/OrderService.Domain/OrderService.Domain.csproj" />
+    <Project Path="OrderService/OrderService.Infrastructure/OrderService.Infrastructure.csproj" />
+  </Folder>
+  <Project Path="AuthService/AuthService.csproj" />
+  <Project Path="InventoryService/InventoryService.csproj" />
+  <Project Path="OrderService/OrderService.csproj" />
+</Solution>

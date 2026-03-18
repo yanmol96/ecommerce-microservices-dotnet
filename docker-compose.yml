@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+
+  postgres:
+    image: postgres:15
+    container_name: postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  orderservice:
+    build:
+      context: .
+      dockerfile: OrderService/OrderService.API/Dockerfile
+    container_name: orderservice
+    ports:
+      - "5001:80"
+    depends_on:
+      - postgres
+      - rabbitmq
+    environment:
+      - ASPNETCORE_URLS=http://+:80   # 🔥 FIX
+      - ConnectionStrings__Default=Host=postgres;Port=5432;Database=ordersdb;Username=postgres;Password=postgres
+
+  inventoryservice:
+    build:
+      context: .
+      dockerfile: InventoryService/InventoryService.API/Dockerfile
+    container_name: inventoryservice
+    ports:
+      - "5002:80"
+    depends_on:
+      - postgres
+      - rabbitmq
+    environment:
+      - ASPNETCORE_URLS=http://+:80
+      - ConnectionStrings__Default=Host=postgres;Port=5432;Database=inventorydb;Username=postgres;Password=postgres
+
+volumes:
+  postgres_data:
